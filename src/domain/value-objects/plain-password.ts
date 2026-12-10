@@ -1,45 +1,46 @@
 import { InvalidPasswordError } from "../errors/validation-errors";
 
 export class PlainPassword {
+	static readonly MIN_LENGTH = 8;
+	static readonly MAX_BYTES = 72;
 
-  static readonly MIN_LENGTH = 8;
-  static readonly MAX_BYTES = 72;
+	private constructor(private readonly plainPassword: string) {}
 
-  private constructor(private readonly plainPassword: string) {}
+	static of(input: string): PlainPassword {
+		if (input.length === 0) {
+			throw new InvalidPasswordError(`La contraseña es obligatoria`);
+		}
 
-  static of(input: string): PlainPassword {
+		return new PlainPassword(input);
+	}
 
-    if (input.length === 0) {
-      throw new InvalidPasswordError(`La contraseña es obligatoria`);
-    }
+	static ofNew(input: string): PlainPassword {
+		const bytes = new TextEncoder().encode(input).length;
 
-    return new PlainPassword(input);
-  }
+		if (input.length < PlainPassword.MIN_LENGTH) {
+			throw new InvalidPasswordError(
+				`La contraseña no puede tener menos de ${PlainPassword.MIN_LENGTH} caracteres`,
+			);
+		}
 
-  static ofNew(input: string): PlainPassword {
+		if (bytes > PlainPassword.MAX_BYTES) {
+			throw new InvalidPasswordError(
+				`La contraseña no puede exceder los ${PlainPassword.MAX_BYTES} bytes`,
+			);
+		}
 
-    const bytes = new TextEncoder().encode(input).length;
+		return new PlainPassword(input);
+	}
 
-    if (input.length < PlainPassword.MIN_LENGTH) {
-      throw new InvalidPasswordError(`La contraseña no puede tener menos de ${PlainPassword.MIN_LENGTH} caracteres`);
-    }
+	reveal(): string {
+		return this.plainPassword;
+	}
 
-    if (bytes > PlainPassword.MAX_BYTES) {
-      throw new InvalidPasswordError(`La contraseña no puede exceder los ${PlainPassword.MAX_BYTES} bytes`);
-    }
+	toString(): string {
+		return "[REDACTED]";
+	}
 
-    return new PlainPassword(input);
-  }
-
-  reveal(): string {
-    return this.plainPassword;
-  }
-
-  toString(): string {
-    return "[REDACTED]";
-  }
-
-  toJSON(): string {
-    return "[REDACTED]";
-  }
+	toJSON(): string {
+		return "[REDACTED]";
+	}
 }
