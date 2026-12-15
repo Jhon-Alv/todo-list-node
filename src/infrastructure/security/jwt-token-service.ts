@@ -1,5 +1,5 @@
-import type { TokenService } from "../../application/ports/out/token-service";
 import * as jwt from "jsonwebtoken";
+import type { TokenService } from "../../application/ports/out/token-service";
 
 export class JwtTokenService implements TokenService {
 	constructor(private readonly jwtSecret: string) {}

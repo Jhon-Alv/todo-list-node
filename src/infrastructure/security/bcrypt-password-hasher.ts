@@ -1,7 +1,7 @@
+import * as bcrypt from "bcrypt";
 import type { PasswordHasher } from "../../application/ports/out/password-hasher";
 import { PasswordHash } from "../../domain/value-objects/password-hash";
 import type { PlainPassword } from "../../domain/value-objects/plain-password";
-import * as bcrypt from "bcrypt";
 
 export class BcryptPasswordHasher implements PasswordHasher {
 	async hash(plainPassword: PlainPassword): Promise<PasswordHash> {
