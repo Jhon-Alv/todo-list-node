@@ -2,10 +2,10 @@ import type { Task } from "../../../../domain/entities/task";
 import type { AuthenticatedUser } from "../authenticated-user";
 
 export interface ListTasksInput {
-	userId: AuthenticatedUser;
+	user: AuthenticatedUser;
 	completed?: boolean;
 }
 
-export interface ListTaskUseCase {
+export interface ListTasksUseCase {
 	execute(input: ListTasksInput): Promise<Task[]>;
 }

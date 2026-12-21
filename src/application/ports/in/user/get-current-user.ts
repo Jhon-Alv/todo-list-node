@@ -1,7 +1,7 @@
 import type { User } from "../../../../domain/entities/user";
 import type { AuthenticatedUser } from "../authenticated-user";
 
-interface GetCurrentUserInput {
+export interface GetCurrentUserInput {
 	user: AuthenticatedUser;
 }
 

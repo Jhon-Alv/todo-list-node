@@ -15,3 +15,10 @@ export class InvalidCredentialsError extends DomainError {
 		super("Credenciales inválidas");
 	}
 }
+
+export class UserNotFoundError extends DomainError {
+	override readonly code = "NOT_FOUND";
+	constructor() {
+		super("Usuario no encontrado");
+	}
+}

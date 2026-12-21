@@ -1,7 +1,7 @@
 import type { AuthenticatedUser } from "../authenticated-user";
 
 export interface DeleteTaskInput {
-	userId: AuthenticatedUser;
+	user: AuthenticatedUser;
 	id: number;
 }
 
