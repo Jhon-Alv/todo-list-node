@@ -29,7 +29,7 @@ export const ListTasksQuerySchema = z.object({
 export type ListTasksQuery = z.infer<typeof ListTasksQuerySchema>;
 
 export const TaskIdParamsSchema = z.object({
-  id: z.coerce.number().int().positive()
+	id: z.coerce.number().int().positive(),
 });
 
 export type TaskIdParams = z.infer<typeof TaskIdParamsSchema>;

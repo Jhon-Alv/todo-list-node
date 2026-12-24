@@ -2,7 +2,8 @@ export type DomainErrorCode =
 	| "VALIDATION"
 	| "UNAUTHORIZED"
 	| "NOT_FOUND"
-	| "CONFLICT";
+	| "CONFLICT"
+	| "INTERNAL";
 
 export abstract class DomainError extends Error {
 	abstract readonly code: DomainErrorCode;
